@@ -1,92 +1,141 @@
-# 👨🏻‍💻Customer Behavior Data Analyst Portfolio Project
-This project represents a complete, industry standard, end-to-end data analytics workflow, designed to mirror the real responsibilities of professional analysts in modern business environments. The project encompasses all critical stages of data analysis, from data preparation and modeling to insight generation, visualization, and reporting.
+# 🛍️ CustomerLens — Retail Customer Behavior Analysis
 
-This project is perfect for:
-- 📊 Data Analyst aspirants who want to build a strong **Portfolio Project** for interviews and LinkedIn
-- 📚 Anyone learning Python, SQL, and Power BI
-- 💼 Professionals preparing for interviews in Data Analytics, Data Science or Product Analytics roles
+A complete end-to-end data analytics project that analyzes retail customer shopping behavior using **Python**, **SQL**, and **Power BI** to uncover actionable business insights.
 
-# **🎥 Watch this [YouTube video](https://www.youtube.com/watch?v=5PrZvPeUw60&list=PLAx-M6Di0SisFJ1rv5M_FRHUlGA5rtUf_&index=3) to implement the full project from scratch:**  
-[![Advanced Data Analysis Portfolio Project using Retail Customer Data](https://github.com/user-attachments/assets/abbb6371-a0b2-4bec-a304-7c7da98658b6)](https://www.youtube.com/watch?v=x8dfQkKTyP0&list=PLAx-M6Di0SisFJ1rv5M_FRHUlGA5rtUf_&index=2)
-🔗 *Link to Video:* [Watch on Youtube](https://www.youtube.com/watch?v=5PrZvPeUw60&list=PLAx-M6Di0SisFJ1rv5M_FRHUlGA5rtUf_&index=3)
-
+---
 
 ## 📌 Project Overview
-The goal of this project is to simulate a corporate-grade end-to-end data analytics workflow, demonstrating the ability to translate raw data into strategic business intelligence by:
 
-✅ Data Preparation,Modeling & Exploratory Data Analysis (Python): Clean and transform the raw dataset for analysis.
+This project simulates a real-world data analyst workflow — from raw data to a business-ready dashboard. The goal was to understand *who* the customers are, *what* they buy, *how often* they shop, and *what drives* their spending.
 
-✅ Data Analysis (SQL): Simulate business transactions, and run queries to extract insights on customer segments, loyalty, and purchase drivers.
+**Dataset:** 3,900 retail customers with 18 attributes including age, gender, purchase amount, product category, shipping type, payment method, and review ratings.
 
-✅ Visualization & Insights (Power BI): Build an interactive dashboard that highlights key patterns and trends, enabling stakeholders to make data-driven decisions.
+---
 
-✅ Report and Presentation: Write a clear project report summarizing your key findings and business recommendations. Prepare a presentation that visually communicates insights and actionable recommendations to stakeholders.
+## 🔧 Tools & Technologies
 
-![Project Workflow](https://github.com/user-attachments/assets/8bbd5dc9-eb6c-40c1-8f19-c08b4107f654)
+| Tool | Purpose |
+|------|---------|
+| Python (Pandas, SQLAlchemy) | Data cleaning & database loading |
+| PostgreSQL | Data storage & SQL analysis |
+| SQL | Business question analysis |
+| Power BI | Interactive dashboard |
 
-## 🛠️ How to Use This Project
+---
+
+## 🗂️ Project Structure
+
+```
+CustomerLens/
+│
+├── Customer_Shopping_Behavior_Analysis.ipynb   # Python data cleaning & DB upload
+├── customer_behavior_sql_queries.sql           # 10 business SQL queries
+├── customer_behavior_dashboard.pbix            # Power BI dashboard
+├── customer_shopping_behavior.csv              # Raw dataset
+├── Customer Shopping Behavior Analysis.pdf     # Project report
+├── Customer-Shopping-Behavior-Analysis.pptx   # Presentation deck
+└── Business Problem Document.pdf              # Problem statement
+```
+
+---
+
+## ⚙️ How It Works
+
+### Step 1 — Data Cleaning (Python)
+- Loaded the raw CSV dataset using Pandas
+- Filled missing review ratings using the **median rating of each product category**
+- Renamed columns to a clean, consistent format
+- Created two new columns:
+  - `age_group` — grouped customers as Young Adult, Adult, Middle-aged, Senior
+  - `purchase_frequency_days` — converted text frequency (e.g. "Weekly") to numbers (e.g. 7 days)
+- Removed a redundant column (`promo_code_used`) that was 100% identical to `discount_applied`
+
+### Step 2 — Database Upload (PostgreSQL + SQLAlchemy)
+- Connected Python to a local PostgreSQL database
+- Loaded the cleaned data into a table called `customer`
+- **3,900 rows successfully inserted**
+
+### Step 3 — Business Analysis (SQL)
+Wrote 10 SQL queries to answer real business questions:
+
+| # | Business Question |
+|---|------------------|
+| Q1 | Total revenue by gender |
+| Q2 | Customers who used discounts but spent above average |
+| Q3 | Top 5 products by review rating |
+| Q4 | Average spend: Standard vs Express shipping |
+| Q5 | Do subscribers spend more than non-subscribers? |
+| Q6 | Which products have the highest discount usage? |
+| Q7 | Customer segments: New, Returning, and Loyal |
+| Q8 | Top 3 products in each category |
+| Q9 | Are repeat buyers more likely to subscribe? |
+| Q10 | Revenue contribution by age group |
+
+### Step 4 — Dashboard (Power BI)
+Built an interactive dashboard with:
+- Revenue breakdown by category, gender, and age group
+- Product performance & review ratings
+- Shipping type comparison
+- Customer loyalty segmentation
+- Dynamic filters by season, location, and subscription status
+
+---
+
+## 📊 Key Findings
+
+- 👶 **Young Adults** generate the most revenue ($62,143), but **Seniors** are the least engaged
+- 💳 **Subscribed customers** have slightly lower average spend — a good opportunity to add exclusive perks
+- 🛒 Over **3,100 customers are "Loyal"** (10+ previous purchases), showing strong retention
+- 🚚 Customers who use **Express shipping** tend to spend more ($60.48 avg) vs Standard ($58.46 avg)
+- 🎩 **Hats** have the highest discount usage rate (50%) — possible over-discounting risk
+
+---
+
+## 🚀 How to Run This Project
+
+### Prerequisites
+- Python 3.x
+- PostgreSQL (running locally)
+- Power BI Desktop (for the `.pbix` file)
+
+### Steps
 
 1. **Clone the repository**
-   ```bash
-   git clone https://github.com/amlanmohanty1/customer-trends-data-analysis-SQL-Python-PowerBI.git
-   cd customer-trends-data-analysis-SQL-Python-PowerBI
-   ```
-2. **Open Customer_Shopping_Behavior_Analysis.ipynb notebook**
+```bash
+git clone https://github.com/ac265640/CustomerLens.git
+cd CustomerLens
+```
 
-    This file contains:
+2. **Install Python dependencies**
+```bash
+pip install pandas sqlalchemy psycopg2-binary
+```
 
-      - Data Import
+3. **Set up PostgreSQL**
+   - Create a database called `customer_behavior`
+   - Update the connection details in the notebook (username, password, port)
 
-      - Data exploration
+4. **Run the Jupyter Notebook**
+   - Open `Customer_Shopping_Behavior_Analysis.ipynb`
+   - Run all cells to clean data and load it into PostgreSQL
 
-      - Data cleaning
+5. **Run the SQL queries**
+   - Open `customer_behavior_sql_queries.sql` in pgAdmin or any SQL client
+   - Execute queries against the `customer_behavior` database
 
-      - Connection to SQL Database
-  
-3. **Load the data from Python notebook into MySQL/PostgreSQL/MS SQL Server**
+6. **Open the Power BI Dashboard**
+   - Open `customer_behavior_dashboard.pbix` in Power BI Desktop
+   - Connect it to your local PostgreSQL database to refresh data
 
-      - Create a database in SQL
+---
 
-      - Run Python code to load data into SQL database
-  
-      - Open **customer_behavior_sql_queries.sql**
-  
-      - Answer Business Questions using SQL Queries 
-      
-4. **Connect the SQL Database to Power BI**
+## 👨‍💻 Author
 
-      - Open **customer_behavior_dashboard.pbix**
-   
-      - Create interactive dashboard in Power BI
-  
-6. **Create Project Report and Presentation**
+**Amit** — Aspiring Data Analyst  
+🔗 [GitHub](https://github.com/ac265640)
 
-      - Create project report
-   
-      - Build presentation deck using Gamma AI
-  
-7. **Follow along with the YouTube video for full walkthrough. 👨‍💼**
-
+---
 
 ## 📜 License
 
-MIT — feel free to fork, star, and use in your portfolio.
-
-## 👨‍💻 About the Author
-Hey, I’m Amlan Mohanty, a Data Analyst & Content Creator.
-I break down complex data topics into simple, practical content that actually helps you land a job.
-
- ### 🚀 Stay Connected & Join my Data Community
-If you enjoyed this project and want to keep learning and growing as a data analyst, let’s stay in touch! I regularly share content around SQL, data analytics, portfolio projects, job tips, and more.
-
-🎥 YouTube: [Amlan Mohanty](https://www.youtube.com/@amlanmohanty1)
-- Beginner-friendly tutorials, real-world projects, job and career advice
-
-📺 Instagram: [datacareerschool](https://www.instagram.com/datacareerschool/)
-- Quick SQL tips, data memes, and behind-the-scenes content
-
-💼 LinkedIn: [Amlan Mohanty](https://www.linkedin.com/in/amlanmohanty1/)
-- Let’s connect professionally and grow your data career
-
-
-## 💡 Thanks for checking out the project! Your support means a lot! Feel free to star ⭐ this repo or share it with someone learning Data Analytics.🚀
+MIT — Feel free to fork, star ⭐, and use in your own portfolio.
